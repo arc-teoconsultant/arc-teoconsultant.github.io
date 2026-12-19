@@ -431,8 +431,11 @@ const QUESTIONS = [
   { cat: "4. 사람과 시스템", q: "지금의 인사·노무 서류와 급여 기준이 언제 누가 보더라도 당당하고 투명한 상태입니까?" }
 ];
 
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwzv8yKgLL7Kd4DBOqmQQEyO-yqUG2EyGvjTr9FLsA0I9LnvXWSoWEj_4UIjHv6BFWB/exec";
 const viewEl = document.getElementById("view");
 const stepEl = document.getElementById("topStep");
+
+let lastSubmittedKey = "";
 
 let state = {
   screen: "intro",
@@ -482,6 +485,7 @@ function renderIntro() {
     state.clinic = document.getElementById("clinicInput").value.trim();
     localStorage.setItem("arc20_phone", state.phone);
     localStorage.setItem("arc20_clinic", state.clinic);
+    lastSubmittedKey = "";
     if (state.answers.length !== 20) state.answers = new Array(20).fill(null);
     state.idx = 0;
     state.screen = "quiz";
@@ -534,10 +538,40 @@ function renderQuiz() {
   document.getElementById("resetBtn").onclick = () => {
     state.answers = new Array(20).fill(null);
     saveAnswers();
+    lastSubmittedKey = "";
     state.idx = 0;
     state.screen = "intro";
     render();
   };
+}
+
+function areaSummary(cats) {
+  return cats.map((c, ci) => {
+    const sub = state.answers.slice(ci * 5, ci * 5 + 5).reduce((a, b) => a + (b === 1 ? 1 : 0), 0);
+    return `${c} ${sub}/5`;
+  }).join(" / ");
+}
+
+function submit20q(total, gradeLabel, cats) {
+  const key = `${state.phone}|${state.clinic}|${state.answers.join(",")}`;
+  if (lastSubmittedKey === key) return;
+  lastSubmittedKey = key;
+  try {
+    fetch(WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({
+        type: "20q",
+        phone: state.phone || "",
+        clinic: state.clinic || "",
+        score: total,
+        grade: gradeLabel,
+        areas: areaSummary(cats),
+        source: "github-pages"
+      })
+    }).catch(() => {});
+  } catch (err) {}
 }
 
 function renderResult() {
@@ -577,6 +611,8 @@ function renderResult() {
 
   const who = state.clinic ? `${state.clinic} (${state.phone})` : state.phone;
 
+  submit20q(total, gradeLabel, cats);
+
   viewEl.innerHTML = `
     <div class="card">
       <div class="grade-box ${gradeClass}">
@@ -599,6 +635,7 @@ function renderResult() {
   document.getElementById("retryBtn").onclick = () => {
     state.answers = new Array(20).fill(null);
     saveAnswers();
+    lastSubmittedKey = "";
     state.idx = 0;
     state.screen = "intro";
     render();

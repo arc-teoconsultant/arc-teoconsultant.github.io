@@ -695,6 +695,8 @@ button.cta-link { border: none; cursor: pointer; font-family: inherit; }
         <div class="hook-kicker">다음 단계</div>
         <p class="hook-text">결과 요약을 복사해 보내 주시면, 이 진단을 바탕으로 다음 단계를 함께 정리해 드려요.</p>
       </div>
+      <button class="btn" id="submitResultBtn" type="button">📤 결과 제출하기 (컨설턴트에게 전송)</button>
+      <p class="foot-note">치과명과 휴대폰 번호(20문항에서 입력한 값)가 아크컨설턴트 진단 응답 DB로 전송됩니다.</p>
       <button class="cta-link" id="copyResultBtn" type="button">📋 결과 요약 복사하기</button>
       <a class="prompt-link" href="../">← 20문항 입구 진단으로</a>
       <button class="btn btn-soft" id="backToListBtn" type="button">문항으로 돌아가기</button>
@@ -714,7 +716,9 @@ const RUBRIC = [
   { key: "D", range: "49점 이하", title: "시스템 구축이 시급" }
 ];
 
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwzv8yKgLL7Kd4DBOqmQQEyO-yqUG2EyGvjTr9FLsA0I9LnvXWSoWEj_4UIjHv6BFWB/exec";
 const PREFIX = "arc100_ans_";
+let submittedKey = null;
 const answers = {};
 QUESTIONS.forEach(function (q) {
   const v = localStorage.getItem(PREFIX + q.n);
@@ -774,6 +778,49 @@ function resultSummaryText() {
   lines.push(areaLines.join(" / "));
   return lines.join("\n");
 }
+function answersKey() {
+  return QUESTIONS.map(function (q) { return answers[q.n] || ""; }).join(",") + "|" + clinicInput.value.trim() + "|" + (localStorage.getItem("arc20_phone") || "");
+}
+function submit100q() {
+  const s = stats();
+  if (s.answered < 100) {
+    showToast("100문항을 모두 응답한 뒤 제출해 주세요.");
+    return;
+  }
+  const key = answersKey();
+  if (submittedKey === key) return;
+  const g = gradeInfo(s.yes, s.answered);
+  const legalNoQs = QUESTIONS.filter(function (q) { return q.law && answers[q.n] === "아니오"; });
+  const areaLines = AREAS.map(function (a) { const st = areaStats(a.id); return a.id + ". " + a.name + " " + st.yes + "/" + st.total; });
+  const payload = {
+    type: "100q",
+    clinic: clinicInput.value.trim(),
+    phone: localStorage.getItem("arc20_phone") || "",
+    score: s.yes,
+    grade: g.key + " · " + g.title + " (" + g.range + ")",
+    legalNo: s.lawNo,
+    areas: areaLines.join(" / "),
+    legalMissing: legalNoQs.map(function (q) { return q.code + " " + q.q; }).join(" / ")
+  };
+  submittedKey = key;
+  const btn = document.getElementById("submitResultBtn");
+  btn.disabled = true;
+  btn.textContent = "전송 중...";
+  fetch(WEBHOOK_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify(payload)
+  }).then(function () {
+    btn.textContent = "✅ 전송 완료!";
+    showToast("전송 완료!");
+  }).catch(function () {
+    submittedKey = null;
+    btn.disabled = false;
+    btn.textContent = "📤 결과 제출하기 (컨설턴트에게 전송)";
+    showToast("전송에 실패했어요. 잠시 후 다시 시도해 주세요.");
+  });
+}
 function copyText(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     return navigator.clipboard.writeText(text);
@@ -802,6 +849,7 @@ document.getElementById("copyResultBtn").addEventListener("click", function () {
     showToast("복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.");
   });
 });
+document.getElementById("submitResultBtn").addEventListener("click", submit100q);
 
 const homeView = document.getElementById("homeView");
 const resultView = document.getElementById("resultView");
@@ -1126,6 +1174,15 @@ function renderResult() {
     "</div>";
   }).join("");
   document.getElementById("rubric").innerHTML = rubricHtml;
+
+  const submitBtn = document.getElementById("submitResultBtn");
+  if (submittedKey === answersKey()) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "✅ 전송 완료!";
+  } else {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "📤 결과 제출하기 (컨설턴트에게 전송)";
+  }
 
   disarmReset();
 }
