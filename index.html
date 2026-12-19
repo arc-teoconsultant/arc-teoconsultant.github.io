@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>아크컨설턴트 · 원장님 20문항</title>
+<meta name="description" content="환자에게 진심으로 다가가는 원장님을 위한 2분 자가 점검 (20문항 무료 진단)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아크컨설턴트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="지금 치과는 원장님이 바라던 모습입니까? | 아크컨설턴트">
+<meta property="og:description" content="환자에게 진심으로 다가가는 원장님을 위한 2분 자가 점검 (20문항 무료 진단)">
+<meta property="og:url" content="https://arc-teoconsultant.github.io/">
+<meta name="twitter:card" content="summary">
+<style>
+:root {
+  --bg: #F8F5F0;
+  --surface: #FFFFFF;
+  --surface-soft: #F1ECE3;
+  --ink: #241F1A;
+  --muted: #766B60;
+  --line: #E4DDD2;
+  --accent: #B86A4A;
+  --accent-dark: #9B5437;
+  --accent-soft: #F7EAE4;
+  --green: #228B5B;
+  --green-soft: #E9F6EF;
+  --amber: #C47A20;
+  --amber-soft: #FDF3E4;
+  --red: #C84646;
+  --red-soft: #FCECEC;
+  --shadow: 0 6px 24px rgba(58, 42, 28, 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181512;
+    --surface: #231F1B;
+    --surface-soft: #2C2722;
+    --ink: #F3EDE4;
+    --muted: #A59A8E;
+    --line: #3A332C;
+    --accent: #D28564;
+    --accent-dark: #E09879;
+    --accent-soft: #36251E;
+    --green: #45B883;
+    --green-soft: #1B3327;
+    --amber: #E49B3E;
+    --amber-soft: #332717;
+    --red: #E56B6B;
+    --red-soft: #381E1E;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.brand {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.step-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px 18px;
+  box-shadow: var(--shadow);
+}
+
+.hero-title {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.hero-desc {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--accent);
+}
+
+.err {
+  font-size: 12.5px;
+  color: var(--red);
+  margin-top: 6px;
+  display: none;
+}
+
+.btn {
+  width: 100%;
+  min-height: 50px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+
+.btn:active { transform: scale(0.98); background: var(--accent-dark); }
+
+.btn-soft {
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  margin-top: 10px;
+}
+
+/* Progress */
+.prog-track {
+  height: 6px;
+  background: var(--surface-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.prog-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.cat-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.q-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.q-text {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.48;
+  margin: 0 0 22px;
+  min-height: 84px;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.choice-btn {
+  min-height: 58px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.choice-btn.selected-yes {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.choice-btn.selected-no {
+  border-color: var(--red);
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 4px;
+  cursor: pointer;
+}
+
+/* Result */
+.grade-box {
+  border-radius: 16px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+}
+
+.grade-1 { background: var(--green-soft); color: var(--green); }
+.grade-2 { background: var(--amber-soft); color: var(--amber); }
+.grade-3 { background: var(--red-soft); color: var(--red); }
+
+.grade-label {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.grade-title {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+}
+
+.score-big {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 6px;
+  color: var(--ink);
+}
+
+.summary-msg {
+  font-size: 14.5px;
+  color: var(--ink);
+  margin: 0 0 18px;
+}
+
+.area-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.area-row {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.area-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.area-bar {
+  height: 6px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.area-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.cta-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.hook-box {
+  background: var(--surface-soft);
+  border: 1.5px solid var(--accent);
+  border-radius: 14px;
+  padding: 15px 14px;
+  margin-bottom: 14px;
+}
+
+.hook-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.hook-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.history-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">아크컨설턴트</div>
+    <div class="step-pill" id="topStep">입구 무료 진단</div>
+  </div>
+  <div id="view"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+  { cat: "1. 진심과 방향", q: "지금 운영 중인 치과는 처음 개원을 결심했을 때 그리던 '내가 바라는 치과'에 가깝습니까?" },
+  { cat: "1. 진심과 방향", q: "오늘 내원한 환자에게 \"이 치료는 지금 당장 하지 않아도 됩니다\"라고 진심으로 말할 수 있는 여유가 있습니까?" },
+  { cat: "1. 진심과 방향", q: "우리 치과는 '많이 보는 치과'가 아니라 '잘 보는 치과'라는 기준을 스스로 지키고 있다고 느끼십니까?" },
+  { cat: "1. 진심과 방향", q: "원장님이 자리를 비워도 우리 치과만의 진료 철학과 기준이 환자에게 그대로 전달됩니까?" },
+  { cat: "1. 진심과 방향", q: "3년 뒤에도 지금 이 진료 방식과 강도로 웃으면서 진료하고 싶으십니까?" },
+
+  { cat: "2. 환자와 신뢰", q: "환자가 상담실에 들어갈 때 \"왜 이 비용을 내야 하는지\" 스스로 납득하고 돌아간다고 확신하십니까?" },
+  { cat: "2. 환자와 신뢰", q: "최근 한 달간 치료에 동의하지 않고 돌아간 환자가 왜 망설였는지 이유를 알고 계십니까?" },
+  { cat: "2. 환자와 신뢰", q: "치료가 끝난 환자가 지인에게 우리 치과를 자신 있게 소개할 만한 '기억에 남는 한 장면'이 있습니까?" },
+  { cat: "2. 환자와 신뢰", q: "치아만 보는 것이 아니라 환자의 생활 습관과 불안까지 살펴 설명할 시간이 진료 중에 확보됩니까?" },
+  { cat: "2. 환자와 신뢰", q: "컴플레인이나 아쉬운 소리가 나왔을 때, 변명보다 먼저 진심으로 사과하고 개선하는 흐름이 잡혀 있습니까?" },
+
+  { cat: "3. 안정적 매출과 숫자", q: "지난 달 우리 치과의 신환 수, 상담 동의율, 리콜률을 따로 묻지 않아도 한눈에 보실 수 있습니까?" },
+  { cat: "3. 안정적 매출과 숫자", q: "원장님 본인의 체력이 조금 떨어져도 치과 매출이 크게 흔들리지 않는 구조입니까?" },
+  { cat: "3. 안정적 매출과 숫자", q: "우리 치과의 고정비와 손익분기 매출을 정확히 알고, 매달 남는 구조를 확인하고 계십니까?" },
+  { cat: "3. 안정적 매출과 숫자", q: "급여·보험·비보험·할인 기준이 직원이나 상황에 따라 달라지지 않고 원칙대로 지켜지고 있습니까?" },
+  { cat: "3. 안정적 매출과 숫자", q: "'좋은 진료'를 유지하기 위한 적정 수가와 원가 기준을 원장님 스스로 설명하실 수 있습니까?" },
+
+  { cat: "4. 사람과 시스템", q: "지금 함께 일하는 직원이 \"이 치과에서 배우며 성장하고 있다\"고 느끼며 일하고 있다고 보십니까?" },
+  { cat: "4. 사람과 시스템", q: "핵심 직원 한 명이 갑자기 그만두더라도 내일 진료와 데스크가 멈추지 않을 매뉴얼이 있습니까?" },
+  { cat: "4. 사람과 시스템", q: "신입 직원이 들어왔을 때 감이나 눈치가 아니라 문서와 순서대로 배울 수 있는 교육 틀이 있습니까?" },
+  { cat: "4. 사람과 시스템", q: "원장님이 직접 잔소리하지 않아도 직원들이 스스로 점검하고 소통하는 회의·체크 루틴이 돌아가고 있습니까?" },
+  { cat: "4. 사람과 시스템", q: "지금의 인사·노무 서류와 급여 기준이 언제 누가 보더라도 당당하고 투명한 상태입니까?" }
+];
+
+const viewEl = document.getElementById("view");
+const stepEl = document.getElementById("topStep");
+
+let state = {
+  screen: "intro",
+  idx: 0,
+  phone: localStorage.getItem("arc20_phone") || "",
+  clinic: localStorage.getItem("arc20_clinic") || "",
+  answers: JSON.parse(localStorage.getItem("arc20_answers") || "[]")
+};
+
+function saveAnswers() {
+  localStorage.setItem("arc20_answers", JSON.stringify(state.answers));
+}
+
+function render() {
+  if (state.screen === "intro") return renderIntro();
+  if (state.screen === "quiz") return renderQuiz();
+  return renderResult();
+}
+
+function renderIntro() {
+  stepEl.textContent = "입구 무료 진단 · 20문항";
+  viewEl.innerHTML = `
+    <div class="card">
+      <h1 class="hero-title">지금 치과는<br>원장님이 바라던 모습입니까?</h1>
+      <p class="hero-desc">환자에게 진심으로 다가가고 싶은 원장님을 위한 2분 자가 점검입니다. 20개의 질문에 예·아니오로 답하시면, 우리 치과의 현재 단계를 바로 짚어 드립니다.</p>
+      <div class="field">
+        <label class="label" for="phoneInput">휴대폰 번호 (결과 저장용)</label>
+        <input class="input" id="phoneInput" type="tel" inputmode="numeric" placeholder="010-0000-0000" value="${escapeHtml(state.phone)}">
+        <div class="err" id="phoneErr">휴대폰 번호를 정확히 입력해 주세요.</div>
+      </div>
+      <div class="field">
+        <label class="label" for="clinicInput">치과명 또는 원장님 성함 (선택)</label>
+        <input class="input" id="clinicInput" type="text" placeholder="예: 아크치과 / 김OO 원장님" value="${escapeHtml(state.clinic)}">
+      </div>
+      <button class="btn" id="startBtn" type="button">20문항 진단 시작하기</button>
+    </div>
+  `;
+
+  document.getElementById("startBtn").onclick = () => {
+    const rawPhone = document.getElementById("phoneInput").value.trim();
+    const digits = rawPhone.replace(/\D/g, "");
+    if (digits.length < 10 || digits.length > 11) {
+      document.getElementById("phoneErr").style.display = "block";
+      return;
+    }
+    state.phone = rawPhone;
+    state.clinic = document.getElementById("clinicInput").value.trim();
+    localStorage.setItem("arc20_phone", state.phone);
+    localStorage.setItem("arc20_clinic", state.clinic);
+    if (state.answers.length !== 20) state.answers = new Array(20).fill(null);
+    state.idx = 0;
+    state.screen = "quiz";
+    render();
+  };
+}
+
+function renderQuiz() {
+  const q = QUESTIONS[state.idx];
+  const ans = state.answers[state.idx];
+  const pct = Math.round(((state.idx + 1) / 20) * 100);
+  stepEl.textContent = `${state.idx + 1} / 20`;
+
+  viewEl.innerHTML = `
+    <div class="card">
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="cat-badge">${q.cat}</div>
+      <div class="q-num">Q${state.idx + 1}.</div>
+      <h2 class="q-text">${q.q}</h2>
+      <div class="choice-grid">
+        <button class="choice-btn ${ans === 1 ? "selected-yes" : ""}" id="yesBtn" type="button">⭕ 예</button>
+        <button class="choice-btn ${ans === 0 ? "selected-no" : ""}" id="noBtn" type="button">❌ 아니오</button>
+      </div>
+      <div class="nav-row">
+        <button class="nav-link" id="prevBtn" type="button">${state.idx === 0 ? "← 정보 수정" : "← 이전 문항"}</button>
+        <button class="nav-link" id="resetBtn" type="button">처음부터</button>
+      </div>
+    </div>
+  `;
+
+  const pick = (val) => {
+    state.answers[state.idx] = val;
+    saveAnswers();
+    if (state.idx < 19) {
+      state.idx += 1;
+    } else {
+      state.screen = "result";
+      localStorage.setItem("arc20_last_at", new Date().toISOString());
+    }
+    render();
+  };
+
+  document.getElementById("yesBtn").onclick = () => pick(1);
+  document.getElementById("noBtn").onclick = () => pick(0);
+  document.getElementById("prevBtn").onclick = () => {
+    if (state.idx === 0) state.screen = "intro";
+    else state.idx -= 1;
+    render();
+  };
+  document.getElementById("resetBtn").onclick = () => {
+    state.answers = new Array(20).fill(null);
+    saveAnswers();
+    state.idx = 0;
+    state.screen = "intro";
+    render();
+  };
+}
+
+function renderResult() {
+  const total = state.answers.reduce((a, b) => a + (b === 1 ? 1 : 0), 0);
+  stepEl.textContent = "진단 결과";
+
+  let gradeClass = "grade-3";
+  let gradeLabel = "3등급 · 0~8개";
+  let gradeTitle = "잠시 멈춰 다시 그려야 할 치과";
+  let summary = "지금의 방식으로는 원장님의 진심도, 치과도 금방 지칩니다. 숫자나 마케팅보다 먼저 '내가 바라는 치과'의 뼈대부터 다시 세워야 할 때입니다.";
+  let hookText = "지금 이 상태를 받아들이고 그대로 버티시겠다면 여기서 창을 닫으셔도 됩니다. 하지만 '내가 바라는 치과'로 다시 세울 돌파구가 필요하다면, 피하지 말고 100문항 정밀 진단으로 현실부터 직면해 보세요.";
+
+  if (total >= 16) {
+    gradeClass = "grade-1";
+    gradeLabel = "1등급 · 16~20개";
+    gradeTitle = "뿌리가 단단한 치과";
+    summary = "진심과 시스템이 이미 탄탄하게 맞물려 돌아가고 있습니다. 이제는 감이 아닌 정밀 수치 진단으로 한 단계 더 도약할 타이밍입니다.";
+    hookText = "지금 수준에 만족하신다면 여기서 끝내고 평소처럼 진료하시면 됩니다. 하지만 '정말 빈틈이 하나도 없는지' 감이 아니라 숫자로 증명할 자신이 있다면, 100문항 정밀 자가진단에서 진짜 점수를 확인해 보세요.";
+  } else if (total >= 9) {
+    gradeClass = "grade-2";
+    gradeLabel = "2등급 · 9~15개";
+    gradeTitle = "진심은 있으나 혼자 버티는 치과";
+    summary = "방향은 맞지만, 시스템과 매뉴얼이 원장님의 체력을 대신해 주지 못하고 있습니다. 가장 먼저 상담·리콜·인사 매뉴얼의 '새는 구멍'부터 막아야 합니다.";
+    hookText = "이 정도면 됐다 싶고 지금처럼 혼자 버티는 데 만족하신다면 그대로 지내셔도 됩니다. 다만 '왜 매일 이렇게 열심히 하는데 남는 게 없을까'라는 질문에 돌파구를 원하신다면, 100문항 설문지로 어디가 새는지 직접 확인해 보세요.";
+  }
+
+  const cats = ["1. 진심과 방향", "2. 환자와 신뢰", "3. 안정적 매출과 숫자", "4. 사람과 시스템"];
+  const areaHtml = cats.map((c, ci) => {
+    const sub = state.answers.slice(ci * 5, ci * 5 + 5).reduce((a, b) => a + (b === 1 ? 1 : 0), 0);
+    return `
+      <div class="area-row">
+        <div class="area-head"><span>${c}</span><span>${sub} / 5</span></div>
+        <div class="area-bar"><div class="area-fill" style="width:${(sub / 5) * 100}%"></div></div>
+      </div>
+    `;
+  }).join("");
+
+  const who = state.clinic ? `${state.clinic} (${state.phone})` : state.phone;
+
+  viewEl.innerHTML = `
+    <div class="card">
+      <div class="grade-box ${gradeClass}">
+        <div class="grade-label">${gradeLabel}</div>
+        <h2 class="grade-title">${gradeTitle}</h2>
+        <div class="score-big">20문항 중 ${total}개 '예' · ${escapeHtml(who)}</div>
+      </div>
+      <p class="summary-msg">${summary}</p>
+      <div class="area-list">${areaHtml}</div>
+      <div class="hook-box">
+        <div class="hook-kicker">여기서 멈추시겠습니까, 돌파구를 찾으시겠습니까?</div>
+        <p class="hook-text">${hookText}</p>
+      </div>
+      <a class="cta-link" href="./100/">돌파구 찾기 · 100문항 자가진단 넘어가기 ↗</a>
+      <button class="btn btn-soft" id="retryBtn" type="button">다시 진단해 보기</button>
+      <div class="history-note">이 페이지는 아크컨설턴트 입구 무료 평가 프로토타입입니다.</div>
+    </div>
+  `;
+
+  document.getElementById("retryBtn").onclick = () => {
+    state.answers = new Array(20).fill(null);
+    saveAnswers();
+    state.idx = 0;
+    state.screen = "intro";
+    render();
+  };
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+render();
+</script>
+</body>
+</html>

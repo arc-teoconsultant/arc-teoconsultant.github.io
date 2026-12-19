@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>아크컨설턴트 · 치과 자가진단 100문항</title>
+<meta name="description" content="외부고객·내부고객·경영 10개 영역 정밀 자가진단">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아크컨설턴트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="아크컨설턴트 · 치과 자가진단 100문항">
+<meta property="og:description" content="외부고객·내부고객·경영 10개 영역 정밀 자가진단">
+<meta property="og:url" content="https://arc-teoconsultant.github.io/100/">
+<meta name="twitter:card" content="summary">
+<style>
+:root {
+  --bg: #F8F5F0;
+  --surface: #FFFFFF;
+  --surface-soft: #F1ECE3;
+  --ink: #241F1A;
+  --muted: #766B60;
+  --line: #E4DDD2;
+  --accent: #B86A4A;
+  --accent-strong: #9B5437;
+  --accent-fill: #9B5437;
+  --on-accent: #FFFFFF;
+  --accent-soft: #F7EAE4;
+  --green: #1B7A4D;
+  --green-soft: #E9F6EF;
+  --amber: #9A5A0E;
+  --amber-soft: #FDF3E4;
+  --red: #B23535;
+  --red-soft: #FCECEC;
+  --shadow: 0 6px 24px rgba(58, 42, 28, 0.07);
+  --card-shadow: 0 2px 10px rgba(58, 42, 28, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181512;
+    --surface: #231F1B;
+    --surface-soft: #2C2722;
+    --ink: #F3EDE4;
+    --muted: #A59A8E;
+    --line: #3A332C;
+    --accent: #D28564;
+    --accent-strong: #E09879;
+    --accent-fill: #A85B3D;
+    --on-accent: #FFFFFF;
+    --accent-soft: #36251E;
+    --green: #56C793;
+    --green-soft: #1B3327;
+    --amber: #E8A44B;
+    --amber-soft: #332717;
+    --red: #E87373;
+    --red-soft: #381E1E;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+[hidden] { display: none !important; }
+button { font-family: inherit; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+
+.wrap {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(44px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  min-height: 100dvh;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.brand {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  letter-spacing: -0.01em;
+}
+.top-result {
+  min-height: 44px;
+  padding: 0 15px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(155, 84, 55, 0.22);
+  transition: transform 0.12s ease-out, background 0.15s ease, box-shadow 0.15s ease;
+}
+.top-result:active { transform: scale(0.97); }
+.top-result.soft {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 18px;
+  box-shadow: var(--shadow);
+}
+
+/* Overview */
+.overview { padding: 16px 16px 14px; margin-bottom: 12px; }
+.ov-title {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+.ov-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+.ov-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+.ov-count {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.ov-total { font-size: 16px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.ov-side { text-align: right; padding-bottom: 2px; }
+.ov-score { font-size: 14px; font-weight: 600; color: var(--ink); }
+.ov-score strong { font-size: 17px; font-weight: 800; color: var(--accent-strong); }
+.ov-cap { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.ov-law { font-size: 12.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.ov-law strong { color: var(--red); font-weight: 700; }
+.prog-track {
+  height: 7px;
+  background: var(--surface-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 12px 0 10px;
+}
+.prog-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s ease-out;
+}
+.ov-note { margin: 0; font-size: 12px; color: var(--muted); }
+
+/* Area pills (sticky) */
+.pill-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 8px 16px 10px;
+  background: var(--bg);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.pill-bar::-webkit-scrollbar { display: none; }
+.pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.12s ease-out, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.pill:active { transform: scale(0.97); }
+.pill.active {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+}
+.pill-count { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.pill.active .pill-count { color: rgba(255, 255, 255, 0.86); }
+
+/* Filter row */
+.filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin: 2px 0 6px;
+}
+.filter-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease-out, background 0.15s ease, border-color 0.15s ease;
+}
+.filter-chip:active { transform: scale(0.97); }
+.filter-chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+.list-note { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+.list-anchor { scroll-margin-top: 64px; height: 1px; }
+
+/* Area sections */
+.area-sec { scroll-margin-top: 64px; margin-top: 12px; }
+.area-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 2px 8px;
+}
+.area-title {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.area-count { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+/* Question cards */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 15px 15px 16px;
+  margin-bottom: 10px;
+  box-shadow: var(--card-shadow);
+}
+.q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.q-num { font-size: 12.5px; font-weight: 700; color: var(--accent-strong); }
+.q-code {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.q-area {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+.q-text {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 17.5px;
+  font-weight: 600;
+  line-height: 1.48;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+.q-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.badge {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 8px;
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+}
+.badge-law { background: var(--red-soft); color: var(--red); font-weight: 700; }
+.badge-manual { background: var(--surface-soft); color: var(--muted); }
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.choice-btn {
+  min-height: 56px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease-out, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.choice-btn:active { transform: scale(0.97); }
+.choice-btn.selected-yes {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+.choice-btn.selected-no {
+  border-color: var(--red);
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/* Area nav & empty state */
+.area-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 4px 0 8px;
+}
+.nav-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease-out, background 0.15s ease;
+}
+.nav-btn:active { transform: scale(0.97); }
+.nav-btn[disabled] { opacity: 0.4; cursor: default; }
+
+.empty-box { text-align: center; padding: 26px 18px; margin-top: 12px; }
+.empty-title {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.empty-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 16px; }
+
+/* Buttons */
+.btn {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease-out, background 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-soft {
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  margin-top: 10px;
+}
+.list-footer { margin-top: 18px; }
+.foot-note { font-size: 12px; color: var(--muted); text-align: center; margin: 10px 0 0; }
+
+/* Result view */
+.result-card { padding: 18px 16px 20px; }
+.field-clinic { margin-bottom: 12px; }
+.clinic-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+.clinic-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14.5px;
+  outline: none;
+}
+.clinic-input:focus { border-color: var(--accent); }
+.grade-box {
+  border-radius: 16px;
+  padding: 16px 15px;
+  margin-bottom: 14px;
+  background: var(--surface-soft);
+}
+.grade-label { font-size: 12.5px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+.grade-title {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.grade-pending .grade-label { color: var(--muted); }
+.grade-A { background: var(--green-soft); }
+.grade-A .grade-label { color: var(--green); }
+.grade-B { background: var(--accent-soft); }
+.grade-B .grade-label { color: var(--accent-strong); }
+.grade-C { background: var(--amber-soft); }
+.grade-C .grade-label { color: var(--amber); }
+.grade-D { background: var(--red-soft); }
+.grade-D .grade-label { color: var(--red); }
+.score-big { font-size: 13.5px; font-weight: 600; margin-top: 6px; color: var(--ink); }
+.summary-msg { font-size: 14px; color: var(--ink); margin: 0 0 14px; line-height: 1.55; }
+
+.info-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 13px;
+  margin-bottom: 16px;
+}
+.info-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.info-title strong { color: var(--red); }
+.info-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.law-list { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.law-list li {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+.law-code {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+}
+.law-src { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.law-ok { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+
+.section-title {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 18px 0 10px;
+}
+
+.area-list { display: flex; flex-direction: column; gap: 8px; }
+.area-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: transform 0.12s ease-out, border-color 0.15s ease;
+}
+.area-row:active { transform: scale(0.98); }
+.area-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.area-row-score { color: var(--accent-strong); white-space: nowrap; }
+.area-bar { display: block; height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.area-fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.area-row-sub { font-size: 11.5px; color: var(--muted); }
+
+.rubric { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.rubric-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--bg);
+}
+.rubric-row.current {
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+.rubric-grade { font-weight: 800; color: var(--accent-strong); }
+.rubric-range { font-weight: 700; color: var(--ink); }
+.rubric-row.current .rubric-range { color: var(--accent-strong); }
+
+.hook-box {
+  background: var(--surface-soft);
+  border: 1.5px solid var(--accent);
+  border-radius: 14px;
+  padding: 14px 14px;
+  margin: 16px 0 12px;
+}
+.hook-kicker { font-size: 12px; font-weight: 800; color: var(--accent-strong); margin-bottom: 4px; }
+.hook-text { font-size: 13.5px; font-weight: 600; color: var(--ink); margin: 0; line-height: 1.55; }
+
+.cta-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  transition: transform 0.12s ease-out;
+}
+.cta-link:active { transform: scale(0.98); }
+button.cta-link { border: none; cursor: pointer; font-family: inherit; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 12px);
+  max-width: calc(100vw - 32px);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  z-index: 50;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.prompt-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 4px;
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reset-link {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 14px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.reset-link.armed { color: var(--red); font-weight: 700; }
+
+@media (min-width: 640px) {
+  .q-card { padding: 17px 18px 18px; }
+  .choice-btn { min-height: 58px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">아크컨설턴트</div>
+    <button class="top-result" id="topResultBtn" type="button">📊 결과 보기</button>
+  </header>
+
+  <main id="homeView">
+    <section class="overview card" aria-label="전체 진행 현황">
+      <h1 class="ov-title">치과 자가진단 100문항</h1>
+      <div class="ov-main">
+        <div class="ov-stat">
+          <div class="ov-label">응답한 문항</div>
+          <div class="ov-count"><span id="answeredNum">0</span><span class="ov-total"> / 100</span></div>
+        </div>
+        <div class="ov-side">
+          <div class="ov-score">현재 점수 <strong id="scoreNum">0</strong>점 <span class="ov-cap">(예 응답)</span></div>
+          <div class="ov-law">법적 필수 '아니오' <strong id="lawNoNum">0</strong>개</div>
+        </div>
+      </div>
+      <div class="prog-track" aria-hidden="true"><div class="prog-fill" id="progFill"></div></div>
+      <p class="ov-note">기록·문서로 확인되면 '예'. 애매하면 '아니오'.</p>
+    </section>
+
+    <div class="pill-bar" id="pillBar" role="tablist" aria-label="영역 선택"></div>
+
+    <div class="filter-row">
+      <button class="filter-chip" id="unansweredBtn" type="button" aria-pressed="false">미응답만 보기</button>
+      <span class="list-note" id="listNote"></span>
+    </div>
+
+    <div id="listTop" class="list-anchor" aria-hidden="true"></div>
+    <div id="questionList"></div>
+
+    <div class="list-footer">
+      <button class="btn" id="bottomResultBtn" type="button">📊 결과 보기</button>
+      <p class="foot-note">답안은 누를 때마다 자동으로 저장돼요.</p>
+    </div>
+  </main>
+
+  <main id="resultView" hidden>
+    <div class="card result-card">
+      <div class="field-clinic">
+        <label class="clinic-label" for="clinicInput">치과명 또는 원장님 성함 (선택 · 결과 요약에 표시)</label>
+        <input class="clinic-input" id="clinicInput" type="text" placeholder="예: 아크치과 / 김OO 원장님" autocomplete="organization">
+      </div>
+      <div class="grade-box grade-pending" id="gradeBox">
+        <div class="grade-label" id="gradeLabel">등급</div>
+        <h2 class="grade-title" id="gradeTitle">응답 중 (0/100)</h2>
+        <div class="score-big" id="scoreBig">총점 0점 / 100점</div>
+      </div>
+      <p class="summary-msg" id="gradeSummary"></p>
+      <div id="resultPending"></div>
+      <div class="info-box" id="lawBox"></div>
+      <h2 class="section-title">영역별 점수</h2>
+      <div class="area-list" id="areaBreakdown"></div>
+      <h2 class="section-title">등급 기준</h2>
+      <div class="rubric" id="rubric"></div>
+      <div class="hook-box">
+        <div class="hook-kicker">다음 단계</div>
+        <p class="hook-text">결과 요약을 복사해 보내 주시면, 이 진단을 바탕으로 다음 단계를 함께 정리해 드려요.</p>
+      </div>
+      <button class="cta-link" id="copyResultBtn" type="button">📋 결과 요약 복사하기</button>
+      <a class="prompt-link" href="../">← 20문항 입구 진단으로</a>
+      <button class="btn btn-soft" id="backToListBtn" type="button">문항으로 돌아가기</button>
+      <button class="reset-link" id="resetBtn" type="button">응답 기록 지우기</button>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+const AREAS = [{"id": 1, "name": "첫 접촉·내원"}, {"id": 2, "name": "진단·상담"}, {"id": 3, "name": "진료 경험"}, {"id": 4, "name": "수납·사후관리"}, {"id": 5, "name": "재방문·관계"}, {"id": 6, "name": "채용·교육"}, {"id": 7, "name": "근무환경"}, {"id": 8, "name": "조직문화"}, {"id": 9, "name": "경영 지표"}, {"id": 10, "name": "리더십·시스템"}];
+const QUESTIONS = [{"n": 1, "code": "1-1", "area": 1, "areaName": "첫 접촉·내원", "q": "네이버·홈페이지 진료시간이 정확하다", "law": 0, "legal": "", "manual": "01 온라인 정보·리뷰 관리"}, {"n": 2, "code": "1-2", "area": 1, "areaName": "첫 접촉·내원", "q": "전화는 3번 울리기 전에 받는다", "law": 0, "legal": "", "manual": "전화응대(기존)"}, {"n": 3, "code": "1-3", "area": 1, "areaName": "첫 접촉·내원", "q": "부재중 전화는 당일 콜백한다", "law": 0, "legal": "", "manual": "전화응대(기존)"}, {"n": 4, "code": "1-4", "area": 1, "areaName": "첫 접촉·내원", "q": "예약 전날 안내 문자를 보낸다", "law": 0, "legal": "", "manual": "02 예약 리마인드·신환 사전안내"}, {"n": 5, "code": "1-5", "area": 1, "areaName": "첫 접촉·내원", "q": "신환에게 주차·준비물을 미리 안내한다", "law": 0, "legal": "", "manual": "02 예약 리마인드·신환 사전안내"}, {"n": 6, "code": "1-6", "area": 1, "areaName": "첫 접촉·내원", "q": "환자 이름을 불러 맞이한다", "law": 0, "legal": "", "manual": "03 내원 맞이·대기·청결"}, {"n": 7, "code": "1-7", "area": 1, "areaName": "첫 접촉·내원", "q": "10분 넘게 기다리면 먼저 안내한다", "law": 0, "legal": "", "manual": "03 내원 맞이·대기·청결"}, {"n": 8, "code": "1-8", "area": 1, "areaName": "첫 접촉·내원", "q": "대기실 청결 점검표를 매일 쓴다", "law": 0, "legal": "", "manual": "03 내원 맞이·대기·청결"}, {"n": 9, "code": "1-9", "area": 1, "areaName": "첫 접촉·내원", "q": "개인정보 동의서를 받는다", "law": 1, "legal": "개인정보보호법 15·22조", "manual": "04 개인정보 동의·비급여 게시·명찰"}, {"n": 10, "code": "1-10", "area": 1, "areaName": "첫 접촉·내원", "q": "비급여 가격표를 게시한다", "law": 1, "legal": "의료법 45조 (명찰 4조5항은 매뉴얼 04)", "manual": "04 개인정보 동의·비급여 게시·명찰"}, {"n": 11, "code": "2-1", "area": 2, "areaName": "진단·상담", "q": "X-ray·사진을 화면으로 보여주며 설명한다", "law": 0, "legal": "", "manual": "05 진단 설명·상담"}, {"n": 12, "code": "2-2", "area": 2, "areaName": "진단·상담", "q": "쉬운 말 설명 기준(용어표)이 있다", "law": 0, "legal": "", "manual": "05 진단 설명·상담"}, {"n": 13, "code": "2-3", "area": 2, "areaName": "진단·상담", "q": "'치료 필요'와 '관찰'을 나눠 안내한다", "law": 0, "legal": "", "manual": "05 진단 설명·상담"}, {"n": 14, "code": "2-4", "area": 2, "areaName": "진단·상담", "q": "치료 옵션을 2개 이상 제시한다", "law": 0, "legal": "", "manual": "05 진단 설명·상담"}, {"n": 15, "code": "2-5", "area": 2, "areaName": "진단·상담", "q": "견적을 서면으로 드린다", "law": 0, "legal": "", "manual": "06 견적·보류 환자·상담 기록"}, {"n": 16, "code": "2-6", "area": 2, "areaName": "진단·상담", "q": "보류 환자에게 7일 안에 연락한다", "law": 0, "legal": "", "manual": "06 견적·보류 환자·상담 기록"}, {"n": 17, "code": "2-7", "area": 2, "areaName": "진단·상담", "q": "상담 전 환자의 우선순위를 먼저 묻는다", "law": 0, "legal": "", "manual": "05 진단 설명·상담"}, {"n": 18, "code": "2-8", "area": 2, "areaName": "진단·상담", "q": "상담 내용을 차트에 기록한다", "law": 0, "legal": "", "manual": "06 견적·보류 환자·상담 기록"}, {"n": 19, "code": "2-9", "area": 2, "areaName": "진단·상담", "q": "상담 스크립트가 있다", "law": 0, "legal": "", "manual": "06 견적·보류 환자·상담 기록"}, {"n": 20, "code": "2-10", "area": 2, "areaName": "진단·상담", "q": "수술 전 서면 동의서를 받는다", "law": 1, "legal": "의료법 24조의2", "manual": "07 설명동의서"}, {"n": 21, "code": "3-1", "area": 3, "areaName": "진료 경험", "q": "치료 전 순서·시간을 먼저 설명한다", "law": 0, "legal": "", "manual": "08 진료 중 환자 경험"}, {"n": 22, "code": "3-2", "area": 3, "areaName": "진료 경험", "q": "아플 때 신호(손 들기)를 미리 정한다", "law": 0, "legal": "", "manual": "08 진료 중 환자 경험"}, {"n": 23, "code": "3-3", "area": 3, "areaName": "진료 경험", "q": "긴장한 환자를 차트에 표시한다", "law": 0, "legal": "", "manual": "08 진료 중 환자 경험"}, {"n": 24, "code": "3-4", "area": 3, "areaName": "진료 경험", "q": "환자 앞에서 스탭을 지적하지 않는다", "law": 0, "legal": "", "manual": "08 진료 중 환자 경험"}, {"n": 25, "code": "3-5", "area": 3, "areaName": "진료 경험", "q": "치료 전 복용약·알레르기를 다시 묻는다", "law": 0, "legal": "", "manual": "09 문진·시술 부위 재확인"}, {"n": 26, "code": "3-6", "area": 3, "areaName": "진료 경험", "q": "시술 직전 이름·치아 부위를 재확인한다", "law": 0, "legal": "", "manual": "09 문진·시술 부위 재확인"}, {"n": 27, "code": "3-7", "area": 3, "areaName": "진료 경험", "q": "멸균 기록을 매번 남긴다", "law": 1, "legal": "의료법 47조·질병청 멸균지침", "manual": "10 기구 멸균"}, {"n": 28, "code": "3-8", "area": 3, "areaName": "진료 경험", "q": "환자마다 체어 표면을 소독한다", "law": 1, "legal": "의료법 4조6항 (폐기물·수관은 매뉴얼 11)", "manual": "11 표면소독·폐기물·손위생·수관"}, {"n": 29, "code": "3-9", "area": 3, "areaName": "진료 경험", "q": "방사선 장비 정기검사를 받는다", "law": 1, "legal": "의료법 37조·방사선 안전관리 규칙", "manual": "12 방사선 안전관리"}, {"n": 30, "code": "3-10", "area": 3, "areaName": "진료 경험", "q": "응급키트를 매월 점검한다", "law": 0, "legal": "", "manual": "13 응급상황 대응"}, {"n": 31, "code": "4-1", "area": 4, "areaName": "수납·사후관리", "q": "다음 치료 예상 비용을 안내한다", "law": 0, "legal": "", "manual": "14 수납·귀가 안내"}, {"n": 32, "code": "4-2", "area": 4, "areaName": "수납·사후관리", "q": "요청 시 세부내역서를 바로 발급한다", "law": 1, "legal": "요양급여기준 규칙 7조", "manual": "14 수납·귀가 안내"}, {"n": 33, "code": "4-3", "area": 4, "areaName": "수납·사후관리", "q": "분납·결제 원칙이 문서로 있다", "law": 0, "legal": "", "manual": "14 수납·귀가 안내"}, {"n": 34, "code": "4-4", "area": 4, "areaName": "수납·사후관리", "q": "치료별 주의사항 안내문을 드린다", "law": 0, "legal": "", "manual": "주의사항 안내문(기존) / 14 수납·귀가 안내"}, {"n": 35, "code": "4-5", "area": 4, "areaName": "수납·사후관리", "q": "귀가 전 핵심 주의사항을 말로 강조한다", "law": 0, "legal": "", "manual": "14 수납·귀가 안내"}, {"n": 36, "code": "4-6", "area": 4, "areaName": "수납·사후관리", "q": "해피콜 스크립트가 있다", "law": 0, "legal": "", "manual": "해피콜(기존) / 14 수납·귀가 안내"}, {"n": 37, "code": "4-7", "area": 4, "areaName": "수납·사후관리", "q": "해피콜 결과를 차트에 기록한다", "law": 0, "legal": "", "manual": "해피콜(기존) / 14 수납·귀가 안내"}, {"n": 38, "code": "4-8", "area": 4, "areaName": "수납·사후관리", "q": "진료시간 외 연락 방법을 안내한다", "law": 0, "legal": "", "manual": "14 수납·귀가 안내"}, {"n": 39, "code": "4-9", "area": 4, "areaName": "수납·사후관리", "q": "귀가 전 다음 예약을 잡는다", "law": 0, "legal": "", "manual": "14 수납·귀가 안내"}, {"n": 40, "code": "4-10", "area": 4, "areaName": "수납·사후관리", "q": "치료비 보증(A/S) 제도를 안내한다", "law": 0, "legal": "", "manual": "A/S 보증(기존) / 14 수납·귀가 안내"}, {"n": 41, "code": "5-1", "area": 5, "areaName": "재방문·관계", "q": "정기검진 주기 기준이 있다", "law": 0, "legal": "", "manual": "15 리콜·중단 환자 관리"}, {"n": 42, "code": "5-2", "area": 5, "areaName": "재방문·관계", "q": "리콜 연락 후 예약 여부를 기록한다", "law": 0, "legal": "", "manual": "15 리콜·중단 환자 관리"}, {"n": 43, "code": "5-3", "area": 5, "areaName": "재방문·관계", "q": "리콜율을 매월 계산한다", "law": 0, "legal": "", "manual": "15 리콜·중단 환자 관리"}, {"n": 44, "code": "5-4", "area": 5, "areaName": "재방문·관계", "q": "치료 중단 환자 명단을 관리한다", "law": 0, "legal": "", "manual": "15 리콜·중단 환자 관리"}, {"n": 45, "code": "5-5", "area": 5, "areaName": "재방문·관계", "q": "컴플레인 처리 절차가 있다", "law": 0, "legal": "", "manual": "16 컴플레인·소개 환자 관리"}, {"n": 46, "code": "5-6", "area": 5, "areaName": "재방문·관계", "q": "컴플레인을 기록하고 회의에서 공유한다", "law": 0, "legal": "", "manual": "16 컴플레인·소개 환자 관리"}, {"n": 47, "code": "5-7", "area": 5, "areaName": "재방문·관계", "q": "소개해준 환자에게 감사 연락을 한다", "law": 0, "legal": "", "manual": "16 컴플레인·소개 환자 관리"}, {"n": 48, "code": "5-8", "area": 5, "areaName": "재방문·관계", "q": "신환 유입 경로를 기록한다", "law": 0, "legal": "", "manual": "16 컴플레인·소개 환자 관리"}, {"n": 49, "code": "5-9", "area": 5, "areaName": "재방문·관계", "q": "광고 문자는 수신 동의자에게만 보낸다", "law": 1, "legal": "정보통신망법 50조", "manual": "17 광고 문자·진료기록 열람"}, {"n": 50, "code": "5-10", "area": 5, "areaName": "재방문·관계", "q": "진료기록 사본 발급 절차가 있다", "law": 1, "legal": "의료법 21·22조", "manual": "17 광고 문자·진료기록 열람"}, {"n": 51, "code": "6-1", "area": 6, "areaName": "채용·교육", "q": "직무별 채용 기준이 문서로 있다", "law": 0, "legal": "", "manual": "18 채용·근로계약·온보딩"}, {"n": 52, "code": "6-2", "area": 6, "areaName": "채용·교육", "q": "면접 질문이 정해져 있다", "law": 0, "legal": "", "manual": "18 채용·근로계약·온보딩"}, {"n": 53, "code": "6-3", "area": 6, "areaName": "채용·교육", "q": "근로계약서를 첫 출근 전 교부한다", "law": 1, "legal": "근로기준법 17조", "manual": "18 채용·근로계약·온보딩"}, {"n": 54, "code": "6-4", "area": 6, "areaName": "채용·교육", "q": "면허 원본을 확인하고 사본을 보관한다", "law": 1, "legal": "의료법 27조", "manual": "18 채용·근로계약·온보딩"}, {"n": 55, "code": "6-5", "area": 6, "areaName": "채용·교육", "q": "입사 첫 주 교육 일정표가 있다", "law": 0, "legal": "", "manual": "18 채용·근로계약·온보딩"}, {"n": 56, "code": "6-6", "area": 6, "areaName": "채용·교육", "q": "신입에게 사수를 지정한다", "law": 0, "legal": "", "manual": "18 채용·근로계약·온보딩"}, {"n": 57, "code": "6-7", "area": 6, "areaName": "채용·교육", "q": "매뉴얼로 교육한다", "law": 0, "legal": "", "manual": "18 채용·근로계약·온보딩"}, {"n": 58, "code": "6-8", "area": 6, "areaName": "채용·교육", "q": "수습 종료 면담을 한다", "law": 0, "legal": "", "manual": "18 채용·근로계약·온보딩"}, {"n": 59, "code": "6-9", "area": 6, "areaName": "채용·교육", "q": "연간 교육 계획이 있다", "law": 0, "legal": "", "manual": "18 채용·근로계약·온보딩"}, {"n": 60, "code": "6-10", "area": 6, "areaName": "채용·교육", "q": "연차별 역할표가 있다", "law": 0, "legal": "", "manual": "18 채용·근로계약·온보딩"}, {"n": 61, "code": "7-1", "area": 7, "areaName": "근무환경", "q": "근무표를 한 달 전에 공지한다", "law": 0, "legal": "", "manual": "19 근무환경·노무 기본"}, {"n": 62, "code": "7-2", "area": 7, "areaName": "근무환경", "q": "휴게시간이 실제로 지켜진다", "law": 1, "legal": "근로기준법 54조", "manual": "19 근무환경·노무 기본"}, {"n": 63, "code": "7-3", "area": 7, "areaName": "근무환경", "q": "연차 사용을 기록한다", "law": 1, "legal": "근로기준법 60조(5인 이상)", "manual": "19 근무환경·노무 기본"}, {"n": 64, "code": "7-4", "area": 7, "areaName": "근무환경", "q": "4대보험에 모두 가입되어 있다", "law": 1, "legal": "4대보험법·근로기준법 56조", "manual": "19 근무환경·노무 기본"}, {"n": 65, "code": "7-5", "area": 7, "areaName": "근무환경", "q": "잡무 분담표가 있다", "law": 0, "legal": "", "manual": "19 근무환경·노무 기본"}, {"n": 66, "code": "7-6", "area": 7, "areaName": "근무환경", "q": "스탭 휴게공간이 있다", "law": 0, "legal": "", "manual": "19 근무환경·노무 기본"}, {"n": 67, "code": "7-7", "area": 7, "areaName": "근무환경", "q": "복지 제도가 문서로 있다", "law": 0, "legal": "", "manual": "19 근무환경·노무 기본"}, {"n": 68, "code": "7-8", "area": 7, "areaName": "근무환경", "q": "찔림 사고 대응 절차가 있다", "law": 0, "legal": "", "manual": "19 근무환경·노무 기본"}, {"n": 69, "code": "7-9", "area": 7, "areaName": "근무환경", "q": "정시 퇴근 여부를 기록한다", "law": 0, "legal": "", "manual": "19 근무환경·노무 기본"}, {"n": 70, "code": "7-10", "area": 7, "areaName": "근무환경", "q": "퇴사자 면담을 기록한다", "law": 0, "legal": "", "manual": "19 근무환경·노무 기본"}, {"n": 71, "code": "8-1", "area": 8, "areaName": "조직문화", "q": "정기회의를 하고 회의록을 남긴다", "law": 0, "legal": "", "manual": "20 조직문화·평가·법정교육"}, {"n": 72, "code": "8-2", "area": 8, "areaName": "조직문화", "q": "스탭 제안에 답을 준다", "law": 0, "legal": "", "manual": "20 조직문화·평가·법정교육"}, {"n": 73, "code": "8-3", "area": 8, "areaName": "조직문화", "q": "잘한 일을 공개적으로 칭찬한다", "law": 0, "legal": "", "manual": "20 조직문화·평가·법정교육"}, {"n": 74, "code": "8-4", "area": 8, "areaName": "조직문화", "q": "지적은 1:1로 한다", "law": 0, "legal": "", "manual": "20 조직문화·평가·법정교육"}, {"n": 75, "code": "8-5", "area": 8, "areaName": "조직문화", "q": "평가 기준이 문서로 있다", "law": 0, "legal": "", "manual": "20 조직문화·평가·법정교육"}, {"n": 76, "code": "8-6", "area": 8, "areaName": "조직문화", "q": "평가가 보상과 연결된다", "law": 0, "legal": "", "manual": "20 조직문화·평가·법정교육"}, {"n": 77, "code": "8-7", "area": 8, "areaName": "조직문화", "q": "연 1회 이상 개인 면담을 한다", "law": 0, "legal": "", "manual": "20 조직문화·평가·법정교육"}, {"n": 78, "code": "8-8", "area": 8, "areaName": "조직문화", "q": "이직률을 계산한다", "law": 0, "legal": "", "manual": "20 조직문화·평가·법정교육"}, {"n": 79, "code": "8-9", "area": 8, "areaName": "조직문화", "q": "성희롱 예방교육을 매년 한다", "law": 1, "legal": "남녀고용평등법 13조", "manual": "20 조직문화·평가·법정교육"}, {"n": 80, "code": "8-10", "area": 8, "areaName": "조직문화", "q": "괴롭힘 신고 절차가 있다", "law": 1, "legal": "근로기준법 76조의2·3(5인 이상)", "manual": "20 조직문화·평가·법정교육"}, {"n": 81, "code": "9-1", "area": 9, "areaName": "경영 지표", "q": "월 신환 수를 집계한다", "law": 0, "legal": "", "manual": "21 경영 지표·의료광고"}, {"n": 82, "code": "9-2", "area": 9, "areaName": "경영 지표", "q": "치료 완료율을 집계한다", "law": 0, "legal": "", "manual": "21 경영 지표·의료광고"}, {"n": 83, "code": "9-3", "area": 9, "areaName": "경영 지표", "q": "상담 동의율을 집계한다", "law": 0, "legal": "", "manual": "21 경영 지표·의료광고"}, {"n": 84, "code": "9-4", "area": 9, "areaName": "경영 지표", "q": "객단가를 집계한다", "law": 0, "legal": "", "manual": "21 경영 지표·의료광고"}, {"n": 85, "code": "9-5", "area": 9, "areaName": "경영 지표", "q": "월 인건비·재료비 비율을 안다", "law": 0, "legal": "", "manual": "21 경영 지표·의료광고"}, {"n": 86, "code": "9-6", "area": 9, "areaName": "경영 지표", "q": "비급여 가격의 근거가 있다", "law": 0, "legal": "", "manual": "21 경영 지표·의료광고"}, {"n": 87, "code": "9-7", "area": 9, "areaName": "경영 지표", "q": "월 목표와 실적을 비교한다", "law": 0, "legal": "", "manual": "21 경영 지표·의료광고"}, {"n": 88, "code": "9-8", "area": 9, "areaName": "경영 지표", "q": "핵심 지표를 스탭과 공유한다", "law": 0, "legal": "", "manual": "21 경영 지표·의료광고"}, {"n": 89, "code": "9-9", "area": 9, "areaName": "경영 지표", "q": "광고 전 의료광고 규정을 확인한다", "law": 1, "legal": "의료법 56·57조", "manual": "21 경영 지표·의료광고"}, {"n": 90, "code": "9-10", "area": 9, "areaName": "경영 지표", "q": "연간 투자 계획이 있다", "law": 0, "legal": "", "manual": "21 경영 지표·의료광고"}, {"n": 91, "code": "10-1", "area": 10, "areaName": "리더십·시스템", "q": "비전·미션이 문서로 있다", "law": 0, "legal": "", "manual": "22 리더십·비전·시스템화"}, {"n": 92, "code": "10-2", "area": 10, "areaName": "리더십·시스템", "q": "스탭이 비전을 한 문장으로 말한다", "law": 0, "legal": "", "manual": "22 리더십·비전·시스템화"}, {"n": 93, "code": "10-3", "area": 10, "areaName": "리더십·시스템", "q": "연간 목표를 스탭과 공유한다", "law": 0, "legal": "", "manual": "22 리더십·비전·시스템화"}, {"n": 94, "code": "10-4", "area": 10, "areaName": "리더십·시스템", "q": "직무별 역할(R&R)이 문서로 있다", "law": 0, "legal": "", "manual": "22 리더십·비전·시스템화"}, {"n": 95, "code": "10-5", "area": 10, "areaName": "리더십·시스템", "q": "원장 부재 시 결정 권한이 정해져 있다", "law": 0, "legal": "", "manual": "22 리더십·비전·시스템화"}, {"n": 96, "code": "10-6", "area": 10, "areaName": "리더십·시스템", "q": "핵심 업무 절반 이상이 매뉴얼로 있다", "law": 0, "legal": "", "manual": "22 리더십·비전·시스템화"}, {"n": 97, "code": "10-7", "area": 10, "areaName": "리더십·시스템", "q": "매뉴얼을 매년 업데이트한다", "law": 0, "legal": "", "manual": "22 리더십·비전·시스템화"}, {"n": 98, "code": "10-8", "area": 10, "areaName": "리더십·시스템", "q": "원장이 매주 경영 시간을 따로 뺀다", "law": 0, "legal": "", "manual": "22 리더십·비전·시스템화"}, {"n": 99, "code": "10-9", "area": 10, "areaName": "리더십·시스템", "q": "원장 없이도 하루 운영이 된다", "law": 0, "legal": "", "manual": "22 리더십·비전·시스템화"}, {"n": 100, "code": "10-10", "area": 10, "areaName": "리더십·시스템", "q": "회의 결정사항 실행을 추적한다", "law": 0, "legal": "", "manual": "22 리더십·비전·시스템화"}];
+const RUBRIC = [
+  { key: "A", range: "85점 이상", title: "시스템이 돌아가는 치과" },
+  { key: "B", range: "70~84점", title: "안정적, 빈틈 보완" },
+  { key: "C", range: "50~69점", title: "개선이 필요한 치과" },
+  { key: "D", range: "49점 이하", title: "시스템 구축이 시급" }
+];
+
+const PREFIX = "arc100_ans_";
+const answers = {};
+QUESTIONS.forEach(function (q) {
+  const v = localStorage.getItem(PREFIX + q.n);
+  if (v === "예" || v === "아니오") answers[q.n] = v;
+});
+
+let selectedArea = Number(sessionStorage.getItem("arc100_area") || 0);
+if (!AREAS.some(function (a) { return a.id === selectedArea; })) selectedArea = 0;
+let onlyUnanswered = sessionStorage.getItem("arc100_unans") === "1";
+let screen = "list";
+let resetTimer = null;
+let toastTimer = null;
+const CLINIC_KEY = "arc100_clinic";
+const clinicInput = document.getElementById("clinicInput");
+const toastEl = document.getElementById("toast");
+function loadClinic() {
+  // 20문항 페이지(같은 주소)에서 입력한 치과명을 그대로 이어받는다
+  return localStorage.getItem(CLINIC_KEY) || localStorage.getItem("arc20_clinic") || "";
+}
+clinicInput.value = loadClinic();
+clinicInput.addEventListener("input", function () {
+  const v = clinicInput.value.trim();
+  if (v) localStorage.setItem(CLINIC_KEY, v);
+  else localStorage.removeItem(CLINIC_KEY);
+});
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
+}
+function resultSummaryText() {
+  const s = stats();
+  const g = gradeInfo(s.yes, s.answered);
+  const clinic = clinicInput.value.trim();
+  const lawNoQs = QUESTIONS.filter(function (q) { return q.law && answers[q.n] === "아니오"; });
+  const lawUn = QUESTIONS.filter(function (q) { return q.law && !answers[q.n]; }).length;
+  const lines = [];
+  lines.push("[아크컨설턴트 · 치과 자가진단 100문항]");
+  if (clinic) lines.push("치과명: " + clinic);
+  lines.push("총점: " + s.yes + "점 / 100점 · 응답 " + s.answered + " / 100");
+  if (g.key === "pending") {
+    lines.push("등급: 응답 중 (" + s.answered + "/100)");
+  } else {
+    lines.push("등급: " + g.key + " · " + g.title + " (" + g.range + ")");
+  }
+  lines.push("법적 필수 '아니오': " + s.lawNo + "개" + (lawUn ? " (미응답 " + lawUn + "개)" : ""));
+  if (lawNoQs.length) {
+    lines.push(" - " + lawNoQs.map(function (q) { return q.code + " " + q.q; }).join("\n - "));
+  }
+  const areaLines = AREAS.map(function (a) {
+    const st = areaStats(a.id);
+    return a.id + ". " + a.name + " " + st.yes + "/" + st.total;
+  });
+  lines.push("");
+  lines.push("[영역별 점수]");
+  lines.push(areaLines.join(" / "));
+  return lines.join("\n");
+}
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise(function (resolve, reject) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+    } catch (err) {
+      reject(err);
+    } finally {
+      document.body.removeChild(ta);
+    }
+  });
+}
+document.getElementById("copyResultBtn").addEventListener("click", function () {
+  copyText(resultSummaryText()).then(function () {
+    showToast("복사됨!");
+  }).catch(function () {
+    showToast("복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.");
+  });
+});
+
+const homeView = document.getElementById("homeView");
+const resultView = document.getElementById("resultView");
+const pillBar = document.getElementById("pillBar");
+const unansweredBtn = document.getElementById("unansweredBtn");
+const listNote = document.getElementById("listNote");
+const questionList = document.getElementById("questionList");
+const topResultBtn = document.getElementById("topResultBtn");
+const bottomResultBtn = document.getElementById("bottomResultBtn");
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (m) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+  });
+}
+
+function saveFilter() {
+  sessionStorage.setItem("arc100_area", String(selectedArea));
+  sessionStorage.setItem("arc100_unans", onlyUnanswered ? "1" : "0");
+}
+
+function stats() {
+  let answered = 0, yes = 0, lawNo = 0, lawYes = 0, lawUnanswered = 0;
+  QUESTIONS.forEach(function (q) {
+    const a = answers[q.n];
+    if (a) {
+      answered++;
+      if (a === "예") yes++;
+    }
+    if (q.law) {
+      if (a === "아니오") lawNo++;
+      else if (a === "예") lawYes++;
+      else lawUnanswered++;
+    }
+  });
+  return { answered: answered, yes: yes, lawNo: lawNo, lawYes: lawYes, lawUnanswered: lawUnanswered };
+}
+
+function areaStats(areaId) {
+  const qs = QUESTIONS.filter(function (q) { return q.area === areaId; });
+  let yes = 0, no = 0, un = 0;
+  qs.forEach(function (q) {
+    const a = answers[q.n];
+    if (a === "예") yes++;
+    else if (a === "아니오") no++;
+    else un++;
+  });
+  return { total: qs.length, yes: yes, no: no, un: un, answered: yes + no };
+}
+
+function gradeInfo(score, answered) {
+  if (answered < 100) {
+    return { key: "pending", text: "응답 중 (" + answered + "/100)", range: "", title: "" };
+  }
+  if (score >= 85) return { key: "A", text: "A  시스템이 돌아가는 치과", range: "85점 이상", title: "시스템이 돌아가는 치과" };
+  if (score >= 70) return { key: "B", text: "B  안정적, 빈틈 보완", range: "70~84점", title: "안정적, 빈틈 보완" };
+  if (score >= 50) return { key: "C", text: "C  개선이 필요한 치과", range: "50~69점", title: "개선이 필요한 치과" };
+  return { key: "D", text: "D  시스템 구축이 시급", range: "49점 이하", title: "시스템 구축이 시급" };
+}
+
+/* ---------- header & pills ---------- */
+
+function renderPills() {
+  pillBar.innerHTML = "";
+  const items = [{ id: 0, label: "전체" }].concat(AREAS.map(function (a) { return { id: a.id, label: a.id + ". " + a.name }; }));
+  items.forEach(function (item) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pill";
+    b.dataset.area = String(item.id);
+    b.setAttribute("role", "tab");
+    const label = document.createElement("span");
+    label.textContent = item.label;
+    const count = document.createElement("span");
+    count.className = "pill-count";
+    count.id = "pillCount-" + item.id;
+    b.appendChild(label);
+    b.appendChild(count);
+    pillBar.appendChild(b);
+  });
+}
+
+function updateHeader() {
+  const s = stats();
+  document.getElementById("answeredNum").textContent = String(s.answered);
+  document.getElementById("scoreNum").textContent = String(s.yes);
+  document.getElementById("lawNoNum").textContent = String(s.lawNo);
+  document.getElementById("progFill").style.width = s.answered + "%";
+
+  pillBar.querySelectorAll(".pill").forEach(function (b) {
+    const id = Number(b.dataset.area);
+    const active = id === selectedArea;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", active ? "true" : "false");
+    const c = document.getElementById("pillCount-" + id);
+    if (c) {
+      if (id === 0) c.textContent = s.answered + "/100";
+      else c.textContent = areaStats(id).answered + "/10";
+    }
+  });
+
+  unansweredBtn.setAttribute("aria-pressed", onlyUnanswered ? "true" : "false");
+
+  let note = "";
+  if (selectedArea) {
+    const a = AREAS.find(function (x) { return x.id === selectedArea; });
+    note = a.id + ". " + a.name;
+  } else {
+    note = "전체 100문항";
+  }
+  if (onlyUnanswered) note += " · 미응답 " + (100 - s.answered) + "문항";
+  listNote.textContent = note;
+
+  if (screen === "list") updateAreaCountsInList();
+}
+
+function updateAreaCountsInList() {
+  questionList.querySelectorAll("[data-area-count]").forEach(function (el) {
+    const id = Number(el.dataset.areaCount);
+    el.textContent = areaStats(id).answered + " / 10 응답";
+  });
+}
+
+/* ---------- question list ---------- */
+
+function qCard(q) {
+  const a = answers[q.n];
+  return (
+    '<article class="q-card" id="q-' + q.n + '" data-n="' + q.n + '">' +
+      '<div class="q-meta">' +
+        '<span class="q-num">Q' + q.n + '<span class="q-code">' + esc(q.code) + '</span></span>' +
+        '<span class="q-area">' + esc(q.areaName) + '</span>' +
+      '</div>' +
+      '<h3 class="q-text">' + esc(q.q) + '</h3>' +
+      '<div class="q-badges">' +
+        (q.law ? '<span class="badge badge-law">법적 필수 · ' + esc(q.legal) + '</span>' : '') +
+        '<span class="badge badge-manual">매뉴얼 · ' + esc(q.manual) + '</span>' +
+      '</div>' +
+      '<div class="choice-grid">' +
+        '<button class="choice-btn' + (a === "예" ? " selected-yes" : "") + '" type="button" data-answer="예" data-n="' + q.n + '" aria-pressed="' + (a === "예" ? "true" : "false") + '">예 (1)</button>' +
+        '<button class="choice-btn' + (a === "아니오" ? " selected-no" : "") + '" type="button" data-answer="아니오" data-n="' + q.n + '" aria-pressed="' + (a === "아니오" ? "true" : "false") + '">아니오 (0)</button>' +
+      '</div>' +
+    '</article>'
+  );
+}
+
+function areaNavHtml(areaId) {
+  const prev = areaId > 1 ? areaId - 1 : 0;
+  const next = areaId < AREAS.length ? areaId + 1 : 0;
+  return (
+    '<div class="area-nav">' +
+      (prev
+        ? '<button class="nav-btn" type="button" data-area="' + prev + '">← ' + prev + '. ' + esc(AREAS[prev - 1].name) + '</button>'
+        : '<button class="nav-btn" type="button" data-area="0">← 전체 보기</button>') +
+      (next
+        ? '<button class="nav-btn" type="button" data-area="' + next + '">' + next + '. ' + esc(AREAS[next - 1].name) + ' →</button>'
+        : '<button class="nav-btn" type="button" data-area="0">전체 보기 →</button>') +
+    '</div>'
+  );
+}
+
+function renderList() {
+  const areaIds = selectedArea ? [selectedArea] : AREAS.map(function (a) { return a.id; });
+  let html = "";
+  let shown = 0;
+
+  areaIds.forEach(function (id) {
+    const qs = QUESTIONS.filter(function (q) {
+      return q.area === id && (!onlyUnanswered || !answers[q.n]);
+    });
+    if (!qs.length) return;
+    shown += qs.length;
+    const aStat = areaStats(id);
+    html +=
+      '<section class="area-sec" id="area-' + id + '">' +
+        '<div class="area-head">' +
+          '<h2 class="area-title">' + id + '. ' + esc(AREAS[id - 1].name) + '</h2>' +
+          '<span class="area-count" data-area-count="' + id + '">' + aStat.answered + ' / 10 응답</span>' +
+        '</div>' +
+        qs.map(qCard).join("") +
+      '</section>';
+  });
+
+  if (!shown) {
+    const s = stats();
+    let title, desc, actions;
+    if (s.answered === 100) {
+      title = "100문항을 모두 응답했어요.";
+      desc = "결과를 눌러 점수와 등급, 영역별 점수를 확인해 보세요.";
+      actions = '<button class="btn" type="button" data-action="result">📊 결과 보기</button>';
+    } else if (selectedArea && onlyUnanswered) {
+      const a = AREAS[selectedArea - 1];
+      title = selectedArea + ". " + a.name + " 영역을 모두 응답했어요.";
+      desc = "이 영역의 10문항에 모두 답했어요. 다른 영역으로 이어서 볼 수 있어요.";
+      actions =
+        '<button class="btn" type="button" data-action="result">📊 결과 보기</button>' +
+        '<button class="btn btn-soft" type="button" data-action="show-area-all">이 영역 전체 다시 보기</button>';
+    } else {
+      title = "표시할 문항이 없어요.";
+      desc = "다른 영역을 선택하거나 필터를 바꿔 보세요.";
+      actions = '<button class="btn btn-soft" type="button" data-action="show-area-all">전체 문항 보기</button>';
+    }
+    html = '<div class="card empty-box"><p class="empty-title">' + title + '</p><p class="empty-desc">' + desc + '</p>' + actions + '</div>';
+  }
+
+  if (selectedArea) html += areaNavHtml(selectedArea);
+  questionList.innerHTML = html;
+}
+
+function updateCard(n) {
+  const card = document.getElementById("q-" + n);
+  if (!card) return;
+  const a = answers[n];
+  card.querySelectorAll(".choice-btn").forEach(function (b) {
+    const v = b.dataset.answer;
+    const on = a === v;
+    b.classList.toggle("selected-yes", v === "예" && on);
+    b.classList.toggle("selected-no", v === "아니오" && on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  card.classList.toggle("answered", !!a);
+}
+
+function setAnswer(n, val) {
+  const cur = answers[n];
+  if (cur === val) {
+    delete answers[n];
+    localStorage.removeItem(PREFIX + n);
+  } else {
+    answers[n] = val;
+    localStorage.setItem(PREFIX + n, val);
+  }
+  updateHeader();
+  if (onlyUnanswered) {
+    renderList();
+  } else {
+    updateCard(n);
+    updateAreaCountsInList();
+  }
+}
+
+function selectArea(id, doScroll) {
+  selectedArea = id;
+  saveFilter();
+  updateHeader();
+  renderList();
+  if (doScroll) scrollToList();
+}
+
+function scrollToList() {
+  const el = document.getElementById("listTop");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- result view ---------- */
+
+function summaryFor(g, st) {
+  if (g.key === "pending") {
+    return "아직 " + (100 - st.answered) + "문항 남았어요. 100문항을 모두 응답하면 등급(A~D)이 나옵니다.";
+  }
+  if (g.key === "A") return "'예' 응답 " + st.yes + "개로 85점 이상이에요. 시스템이 돌아가는 상태이니, 상대적으로 낮은 영역을 확인해 보세요.";
+  if (g.key === "B") return "'예' 응답 " + st.yes + "개로 70~84점 구간이에요. 낮은 영역부터 빈틈을 보완해 보세요.";
+  if (g.key === "C") return "'예' 응답 " + st.yes + "개로 50~69점 구간이에요. 점수가 낮은 영역의 '아니오' 문항부터 살펴보세요.";
+  return "'예' 응답 " + st.yes + "개로 49점 이하예요. 먼저 법적 필수 '아니오' 문항부터 확인해 보세요.";
+}
+
+function renderResult() {
+  const s = stats();
+  const g = gradeInfo(s.yes, s.answered);
+
+  const gradeBox = document.getElementById("gradeBox");
+  gradeBox.className = "grade-box grade-" + g.key;
+  document.getElementById("gradeLabel").textContent = g.key === "pending" ? "등급" : "등급 · " + g.range;
+  document.getElementById("gradeTitle").textContent = g.text;
+  document.getElementById("scoreBig").textContent = "총점 " + s.yes + "점 / 100점 · 응답 " + s.answered + " / 100";
+  document.getElementById("gradeSummary").textContent = summaryFor(g, s);
+
+  const pendingEl = document.getElementById("resultPending");
+  if (s.answered < 100) {
+    const label = s.answered === 0 ? "진단 시작하기" : "미응답 " + (100 - s.answered) + "문항 이어서 응답하기";
+    pendingEl.innerHTML = '<button class="btn" type="button" data-result-action="continue">' + label + "</button>";
+  } else {
+    pendingEl.innerHTML = "";
+  }
+
+  const lawQs = QUESTIONS.filter(function (q) { return q.law; });
+  const lawNoQs = lawQs.filter(function (q) { return answers[q.n] === "아니오"; });
+  const lawUn = lawQs.filter(function (q) { return !answers[q.n]; }).length;
+  let lawHtml =
+    '<div class="info-title">법적 필수 \'아니오\' <strong>' + lawNoQs.length + "개</strong></div>" +
+    '<div class="info-sub">법적 필수 문항 ' + lawQs.length + "개 중 · 미응답 " + lawUn + "개</div>";
+  if (lawNoQs.length) {
+    lawHtml += '<ul class="law-list">' + lawNoQs.map(function (q) {
+      return '<li><span class="law-code">' + esc(q.code) + '</span>' + esc(q.q) + '<span class="law-src">' + esc(q.legal) + "</span></li>";
+    }).join("") + "</ul>";
+  } else if (lawUn > 0) {
+    lawHtml += '<p class="law-ok">아직 응답하지 않은 법적 필수 문항이 ' + lawUn + "개 있어요.</p>";
+  } else {
+    lawHtml += '<p class="law-ok">\'아니오\'로 응답한 법적 필수 문항이 없어요.</p>';
+  }
+  document.getElementById("lawBox").innerHTML = lawHtml;
+
+  const areaHtml = AREAS.map(function (a) {
+    const st = areaStats(a.id);
+    const pct = Math.round((st.yes / st.total) * 100);
+    return (
+      '<button class="area-row" type="button" data-goto-area="' + a.id + '">' +
+        '<span class="area-row-head"><span>' + a.id + ". " + esc(a.name) + '</span><span class="area-row-score">' + st.yes + " / " + st.total + "</span></span>" +
+        '<span class="area-bar"><span class="area-fill" style="width:' + pct + '%"></span></span>' +
+        '<span class="area-row-sub">예 ' + st.yes + " · 아니오 " + st.no + " · 미응답 " + st.un + "</span>" +
+      "</button>"
+    );
+  }).join("");
+  document.getElementById("areaBreakdown").innerHTML = areaHtml;
+
+  const rubricHtml = RUBRIC.map(function (r) {
+    const cur = g.key === r.key ? " current" : "";
+    return '<div class="rubric-row' + cur + '">' +
+      '<span class="rubric-grade">' + r.key + '</span>' +
+      '<span class="rubric-range">' + r.range + '</span>' +
+      '<span class="rubric-title">' + r.title + "</span>" +
+    "</div>";
+  }).join("");
+  document.getElementById("rubric").innerHTML = rubricHtml;
+
+  disarmReset();
+}
+
+function showResult() {
+  screen = "result";
+  homeView.hidden = true;
+  resultView.hidden = false;
+  topResultBtn.textContent = "← 문항 보기";
+  topResultBtn.classList.add("soft");
+  renderResult();
+  window.scrollTo(0, 0);
+}
+
+function showList() {
+  screen = "list";
+  resultView.hidden = true;
+  homeView.hidden = false;
+  topResultBtn.textContent = "📊 결과 보기";
+  topResultBtn.classList.remove("soft");
+  updateHeader();
+  renderList();
+  window.scrollTo(0, 0);
+}
+
+function disarmReset() {
+  const btn = document.getElementById("resetBtn");
+  btn.classList.remove("armed");
+  btn.textContent = "응답 기록 지우기";
+  if (resetTimer) {
+    clearTimeout(resetTimer);
+    resetTimer = null;
+  }
+}
+
+function resetAll() {
+  QUESTIONS.forEach(function (q) {
+    delete answers[q.n];
+    localStorage.removeItem(PREFIX + q.n);
+  });
+  disarmReset();
+  updateHeader();
+  renderResult();
+}
+
+/* ---------- events ---------- */
+
+pillBar.addEventListener("click", function (e) {
+  const b = e.target.closest(".pill");
+  if (!b) return;
+  selectArea(Number(b.dataset.area), true);
+});
+
+unansweredBtn.addEventListener("click", function () {
+  onlyUnanswered = !onlyUnanswered;
+  saveFilter();
+  updateHeader();
+  renderList();
+  scrollToList();
+});
+
+questionList.addEventListener("click", function (e) {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  if (btn.dataset.answer) {
+    setAnswer(Number(btn.dataset.n), btn.dataset.answer);
+    return;
+  }
+  if (btn.dataset.area) {
+    selectArea(Number(btn.dataset.area), true);
+    return;
+  }
+  const action = btn.dataset.action;
+  if (action === "result") {
+    showResult();
+  } else if (action === "show-area-all") {
+    onlyUnanswered = false;
+    saveFilter();
+    updateHeader();
+    renderList();
+  }
+});
+
+document.getElementById("resultPending").addEventListener("click", function (e) {
+  const btn = e.target.closest("[data-result-action]");
+  if (!btn) return;
+  if (btn.dataset.resultAction === "continue") {
+    selectedArea = 0;
+    onlyUnanswered = stats().answered > 0;
+    saveFilter();
+    showList();
+    if (onlyUnanswered) scrollToList();
+  }
+});
+
+document.getElementById("areaBreakdown").addEventListener("click", function (e) {
+  const btn = e.target.closest("[data-goto-area]");
+  if (!btn) return;
+  selectedArea = Number(btn.dataset.gotoArea);
+  onlyUnanswered = false;
+  saveFilter();
+  showList();
+  requestAnimationFrame(scrollToList);
+});
+
+document.getElementById("backToListBtn").addEventListener("click", showList);
+bottomResultBtn.addEventListener("click", showResult);
+topResultBtn.addEventListener("click", function () {
+  if (screen === "result") showList();
+  else showResult();
+});
+
+document.getElementById("resetBtn").addEventListener("click", function () {
+  const btn = document.getElementById("resetBtn");
+  if (btn.classList.contains("armed")) {
+    resetAll();
+    return;
+  }
+  btn.classList.add("armed");
+  btn.textContent = "정말 지울까요? 한 번 더 누르면 100문항 응답이 모두 지워져요";
+  resetTimer = setTimeout(disarmReset, 5000);
+});
+
+/* ---------- init ---------- */
+
+renderPills();
+updateHeader();
+renderList();
+</script>
+</body>
+</html>
